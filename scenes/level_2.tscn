@@ -1,0 +1,508 @@
+[gd_scene load_steps=38 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_2.gd" id="1_lvl2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level2_sky.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level2_far.png" id="3_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level2_mid.png" id="4_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ice_slope.png" id="5_ice"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icicles.png" id="6_icicle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/death_sheet.png" id="7_death"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="8_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="9_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="10_hud"]
+[ext_resource type="PackedScene" path="res://scenes/interactable.tscn" id="11_interact"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/eyeball_enemy.tscn" id="12_eye"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/frost_shade.tscn" id="13_shade"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/glacier_brute.tscn" id="14_brute"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/memory_shard.tscn" id="15_shard"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/warmth_heart.tscn" id="16_heart"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ice_crate.tscn" id="17_crate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/awakening_gate.tscn" id="18_gate"]
+[ext_resource type="Script" path="res://scripts/pit_hazard.gd" id="19_pit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor1"]
+size = Vector2(460, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_terrace1"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor2"]
+size = Vector2(264, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge2"]
+size = Vector2(120, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor3"]
+size = Vector2(142, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor4"]
+size = Vector2(460, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_balcony"]
+size = Vector2(120, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step"]
+size = Vector2(82, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sanctuary"]
+size = Vector2(212, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(16, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit1"]
+size = Vector2(42, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit2"]
+size = Vector2(42, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit3"]
+size = Vector2(44, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death0"]
+atlas = ExtResource("7_death")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death1"]
+atlas = ExtResource("7_death")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death2"]
+atlas = ExtResource("7_death")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death3"]
+atlas = ExtResource("7_death")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_death"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_death0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_death1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_death2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_death3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.5
+}]
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("1_lvl2")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0, 0)
+motion_mirroring = Vector2(320, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
+texture = ExtResource("2_sky")
+centered = false
+
+[node name="FarLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.25, 0.1)
+motion_mirroring = Vector2(320, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FarLayer"]
+texture = ExtResource("3_far")
+centered = false
+
+[node name="MidLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.55, 0.2)
+motion_mirroring = Vector2(320, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/MidLayer"]
+texture = ExtResource("4_mid")
+centered = false
+
+[node name="WorldGeometry" type="Node2D" parent="."]
+
+[node name="LeftWall" type="StaticBody2D" parent="WorldGeometry"]
+position = Vector2(-8, 90)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="WorldGeometry"]
+position = Vector2(1768, 90)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Floor1Vis" type="ColorRect" parent="WorldGeometry"]
+offset_left = 0.0
+offset_top = 148.0
+offset_right = 460.0
+offset_bottom = 180.0
+color = Color(0.113725, 0.286275, 0.352941, 1)
+
+[node name="Floor1Rim" type="ColorRect" parent="WorldGeometry"]
+offset_left = 0.0
+offset_top = 148.0
+offset_right = 460.0
+offset_bottom = 150.0
+color = Color(0.541176, 0.854902, 0.921569, 1)
+
+[node name="Floor1Body" type="StaticBody2D" parent="WorldGeometry" groups=["ice"]]
+position = Vector2(230, 164)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/Floor1Body"]
+shape = SubResource("RectangleShape2D_floor1")
+
+[node name="Terrace1Vis" type="ColorRect" parent="WorldGeometry"]
+offset_left = 272.0
+offset_top = 132.0
+offset_right = 416.0
+offset_bottom = 148.0
+color = Color(0.145, 0.34, 0.42, 1)
+
+[node name="Terrace1Rim" type="ColorRect" parent="WorldGeometry"]
+offset_left = 272.0
+offset_top = 132.0
+offset_right = 416.0
+offset_bottom = 134.0
+color = Color(0.541176, 0.854902, 0.921569, 1)
+
+[node name="Terrace1Body" type="StaticBody2D" parent="WorldGeometry" groups=["ice"]]
+position = Vector2(344, 140)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/Terrace1Body"]
+shape = SubResource("RectangleShape2D_terrace1")
+
+[node name="SlopeUpSprite" type="Sprite2D" parent="WorldGeometry"]
+position = Vector2(264, 140)
+texture = ExtResource("5_ice")
+flip_h = true
+
+[node name="SlopeDownSprite" type="Sprite2D" parent="WorldGeometry"]
+position = Vector2(424, 140)
+texture = ExtResource("5_ice")
+
+[node name="SlopeUpBody" type="StaticBody2D" parent="WorldGeometry" groups=["ice"]]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WorldGeometry/SlopeUpBody"]
+polygon = PackedVector2Array(256, 148, 272, 132, 272, 148)
+
+[node name="SlopeDownBody" type="StaticBody2D" parent="WorldGeometry" groups=["ice"]]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WorldGeometry/SlopeDownBody"]
+polygon = PackedVector2Array(416, 132, 432, 148, 416, 148)
+
+[node name="Floor2Vis" type="ColorRect" parent="WorldGeometry"]
+offset_left = 496.0
+offset_top = 148.0
+offset_right = 760.0
+offset_bottom = 180.0
+color = Color(0.113725, 0.286275, 0.352941, 1)
+
+[node name="Floor2Rim" type="ColorRect" parent="WorldGeometry"]
+offset_left = 496.0
+offset_top = 148.0
+offset_right = 760.0
+offset_bottom = 150.0
+color = Color(0.541176, 0.854902, 0.921569, 1)
+
+[node name="Floor2Body" type="StaticBody2D" parent="WorldGeometry" groups=["ice"]]
+position = Vector2(628, 164)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/Floor2Body"]
+shape = SubResource("RectangleShape2D_floor2")
+
+[node name="Ledge2Vis" type="ColorRect" parent="WorldGeometry"]
+offset_left = 560.0
+offset_top = 122.0
+offset_right = 680.0
+offset_bottom = 130.0
+color = Color(0.17, 0.38, 0.47, 1)
+
+[node name="Ledge2Rim" type="ColorRect" parent="WorldGeometry"]
+offset_left = 560.0
+offset_top = 122.0
+offset_right = 680.0
+offset_bottom = 124.0
+color = Color(0.76, 0.92, 0.98, 1)
+
+[node name="Ledge2Body" type="StaticBody2D" parent="WorldGeometry" groups=["ice"]]
+position = Vector2(620, 126)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/Ledge2Body"]
+shape = SubResource("RectangleShape2D_ledge2")
+
+[node name="Floor3Vis" type="ColorRect" parent="WorldGeometry"]
+offset_left = 798.0
+offset_top = 140.0
+offset_right = 940.0
+offset_bottom = 180.0
+color = Color(0.113725, 0.286275, 0.352941, 1)
+
+[node name="Floor3Rim" type="ColorRect" parent="WorldGeometry"]
+offset_left = 798.0
+offset_top = 140.0
+offset_right = 940.0
+offset_bottom = 142.0
+color = Color(0.541176, 0.854902, 0.921569, 1)
+
+[node name="Floor3Body" type="StaticBody2D" parent="WorldGeometry" groups=["ice"]]
+position = Vector2(869, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/Floor3Body"]
+shape = SubResource("RectangleShape2D_floor3")
+
+[node name="Floor4Vis" type="ColorRect" parent="WorldGeometry"]
+offset_left = 940.0
+offset_top = 148.0
+offset_right = 1400.0
+offset_bottom = 180.0
+color = Color(0.113725, 0.286275, 0.352941, 1)
+
+[node name="Floor4Rim" type="ColorRect" parent="WorldGeometry"]
+offset_left = 940.0
+offset_top = 148.0
+offset_right = 1400.0
+offset_bottom = 150.0
+color = Color(0.541176, 0.854902, 0.921569, 1)
+
+[node name="Floor4Body" type="StaticBody2D" parent="WorldGeometry" groups=["ice"]]
+position = Vector2(1170, 164)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/Floor4Body"]
+shape = SubResource("RectangleShape2D_floor4")
+
+[node name="BalconyVis" type="ColorRect" parent="WorldGeometry"]
+offset_left = 1130.0
+offset_top = 108.0
+offset_right = 1250.0
+offset_bottom = 118.0
+color = Color(0.17, 0.38, 0.47, 1)
+
+[node name="BalconyRim" type="ColorRect" parent="WorldGeometry"]
+offset_left = 1130.0
+offset_top = 108.0
+offset_right = 1250.0
+offset_bottom = 110.0
+color = Color(0.76, 0.92, 0.98, 1)
+
+[node name="BalconyBody" type="StaticBody2D" parent="WorldGeometry" groups=["ice"]]
+position = Vector2(1190, 113)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/BalconyBody"]
+shape = SubResource("RectangleShape2D_balcony")
+
+[node name="StepVis" type="ColorRect" parent="WorldGeometry"]
+offset_left = 1438.0
+offset_top = 136.0
+offset_right = 1520.0
+offset_bottom = 180.0
+color = Color(0.113725, 0.286275, 0.352941, 1)
+
+[node name="StepRim" type="ColorRect" parent="WorldGeometry"]
+offset_left = 1438.0
+offset_top = 136.0
+offset_right = 1520.0
+offset_bottom = 138.0
+color = Color(0.541176, 0.854902, 0.921569, 1)
+
+[node name="StepBody" type="StaticBody2D" parent="WorldGeometry" groups=["ice"]]
+position = Vector2(1479, 158)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/StepBody"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="SanctuaryVis" type="ColorRect" parent="WorldGeometry"]
+offset_left = 1548.0
+offset_top = 126.0
+offset_right = 1760.0
+offset_bottom = 180.0
+color = Color(0.13, 0.31, 0.38, 1)
+
+[node name="SanctuaryRim" type="ColorRect" parent="WorldGeometry"]
+offset_left = 1548.0
+offset_top = 126.0
+offset_right = 1760.0
+offset_bottom = 128.0
+color = Color(0.76, 0.94, 1, 1)
+
+[node name="SanctuaryBody" type="StaticBody2D" parent="WorldGeometry"]
+position = Vector2(1654, 153)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/SanctuaryBody"]
+shape = SubResource("RectangleShape2D_sanctuary")
+
+[node name="Icicles1" type="Sprite2D" parent="WorldGeometry"]
+position = Vector2(180, 8)
+texture = ExtResource("6_icicle")
+
+[node name="Icicles2" type="Sprite2D" parent="WorldGeometry"]
+position = Vector2(196, 8)
+texture = ExtResource("6_icicle")
+
+[node name="Icicles3" type="Sprite2D" parent="WorldGeometry"]
+position = Vector2(590, 8)
+texture = ExtResource("6_icicle")
+
+[node name="Icicles4" type="Sprite2D" parent="WorldGeometry"]
+position = Vector2(606, 8)
+texture = ExtResource("6_icicle")
+
+[node name="Icicles5" type="Sprite2D" parent="WorldGeometry"]
+position = Vector2(1180, 8)
+texture = ExtResource("6_icicle")
+
+[node name="Icicles6" type="Sprite2D" parent="WorldGeometry"]
+position = Vector2(1196, 8)
+texture = ExtResource("6_icicle")
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Pit1" type="Area2D" parent="Hazards"]
+position = Vector2(478, 174)
+script = ExtResource("19_pit")
+respawn_position = Vector2(442, 140)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Pit1"]
+shape = SubResource("RectangleShape2D_pit1")
+
+[node name="Pit2" type="Area2D" parent="Hazards"]
+position = Vector2(779, 174)
+script = ExtResource("19_pit")
+respawn_position = Vector2(735, 140)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Pit2"]
+shape = SubResource("RectangleShape2D_pit2")
+
+[node name="Pit3" type="Area2D" parent="Hazards"]
+position = Vector2(1419, 174)
+script = ExtResource("19_pit")
+respawn_position = Vector2(1380, 140)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Pit3"]
+shape = SubResource("RectangleShape2D_pit3")
+
+[node name="Pit4" type="Area2D" parent="Hazards"]
+position = Vector2(1534, 174)
+script = ExtResource("19_pit")
+respawn_position = Vector2(1479, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Pit4"]
+shape = SubResource("RectangleShape2D_pit3")
+
+[node name="Ambience" type="Node2D" parent="."]
+
+[node name="IceWind1" type="AudioStreamPlayer2D" parent="Ambience"]
+position = Vector2(200, 90)
+
+[node name="IceWind2" type="AudioStreamPlayer2D" parent="Ambience"]
+position = Vector2(1180, 90)
+
+[node name="IceCrate" parent="." instance=ExtResource("17_crate")]
+position = Vector2(1020, 138)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Eyeball1" parent="Enemies" instance=ExtResource("12_eye")]
+position = Vector2(355, 96)
+
+[node name="FrostShade1" parent="Enemies" instance=ExtResource("13_shade")]
+position = Vector2(640, 148)
+
+[node name="FrostShade2" parent="Enemies" instance=ExtResource("13_shade")]
+position = Vector2(880, 140)
+
+[node name="GlacierBrute1" parent="Enemies" instance=ExtResource("14_brute")]
+position = Vector2(1280, 148)
+
+[node name="Eyeball2" parent="Enemies" instance=ExtResource("12_eye")]
+position = Vector2(1340, 92)
+
+[node name="FrostShade3" parent="Enemies" instance=ExtResource("13_shade")]
+position = Vector2(1485, 136)
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Shard1" parent="Pickups" instance=ExtResource("15_shard")]
+position = Vector2(264, 114)
+
+[node name="Shard2" parent="Pickups" instance=ExtResource("15_shard")]
+position = Vector2(400, 116)
+
+[node name="Shard3" parent="Pickups" instance=ExtResource("15_shard")]
+position = Vector2(605, 108)
+
+[node name="Heart1" parent="Pickups" instance=ExtResource("16_heart")]
+position = Vector2(655, 108)
+
+[node name="Shard4" parent="Pickups" instance=ExtResource("15_shard")]
+position = Vector2(915, 124)
+
+[node name="Shard5" parent="Pickups" instance=ExtResource("15_shard")]
+position = Vector2(1165, 92)
+
+[node name="Shard6" parent="Pickups" instance=ExtResource("15_shard")]
+position = Vector2(1215, 92)
+
+[node name="Heart2" parent="Pickups" instance=ExtResource("16_heart")]
+position = Vector2(1240, 92)
+
+[node name="Shard7" parent="Pickups" instance=ExtResource("15_shard")]
+position = Vector2(1370, 132)
+
+[node name="Shard8" parent="Pickups" instance=ExtResource("15_shard")]
+position = Vector2(1665, 112)
+
+[node name="DeathStartNPC" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(105, 148)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="DeathStartNPC"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_death")
+animation = &"idle"
+
+[node name="Interactable" parent="DeathStartNPC" instance=ExtResource("11_interact")]
+prompt_text = "[E] Speak to Death"
+speaker_name = "Death"
+
+[node name="DeathEndNPC" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(1612, 126)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="DeathEndNPC"]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_death")
+animation = &"idle"
+
+[node name="Interactable" parent="DeathEndNPC" instance=ExtResource("11_interact")]
+prompt_text = "[E] Speak to Death"
+speaker_name = "Death"
+
+[node name="AwakeningGate" parent="." instance=ExtResource("18_gate")]
+position = Vector2(1712, 126)
+
+[node name="Player" parent="." instance=ExtResource("8_player")]
+z_index = 2
+position = Vector2(40, 148)
+
+[node name="HUD" parent="." instance=ExtResource("10_hud")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("9_dlg")]
+
+[node name="TransitionLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="FadeRect" type="ColorRect" parent="TransitionLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)

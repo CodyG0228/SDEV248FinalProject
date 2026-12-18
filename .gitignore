@@ -1,0 +1,14 @@
+# Godot 4+ cache and editor-generated files
+.godot/
+.import/
+/android/
+/builds/
+/export/
+
+# Temporary / OS files
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://ctgi55km867i7"]
+
+[ext_resource type="Script" uid="uid://bdw4fw1bqwdam" path="res://scripts/hud.gd" id="1_hud"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_i0isk"]
+font_size = 7
+
+[sub_resource type="LabelSettings" id="LabelSettings_qdmmr"]
+font_size = 7
+
+[sub_resource type="LabelSettings" id="LabelSettings_xg574"]
+font_size = 7
+
+[sub_resource type="LabelSettings" id="LabelSettings_8w1xt"]
+font_size = 5
+
+[node name="HUD" type="CanvasLayer" unique_id=1839443821]
+layer = 8
+script = ExtResource("1_hud")
+
+[node name="DamageFlash" type="ColorRect" parent="." unique_id=299664662]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.85, 0.12, 0.16, 0)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=433150149]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 26.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+
+[node name="TopRow" type="HBoxContainer" parent="MarginContainer" unique_id=494549371]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LeftBox" type="VBoxContainer" parent="MarginContainer/TopRow" unique_id=787097696]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="HeartsRow" type="HBoxContainer" parent="MarginContainer/TopRow/LeftBox" unique_id=2006981002]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/TopRow/LeftBox" unique_id=189052912]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.86, 0.96, 0.88)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.08, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 6
+text = "Level 1: Outside Home"
+label_settings = SubResource("LabelSettings_i0isk")
+
+[node name="RightBox" type="VBoxContainer" parent="MarginContainer/TopRow" unique_id=804808862]
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 2
+
+[node name="StatsRow" type="HBoxContainer" parent="MarginContainer/TopRow/RightBox" unique_id=670348373]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="ShardsLabel" type="Label" parent="MarginContainer/TopRow/RightBox/StatsRow" unique_id=1796825956]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.89, 0.98, 0.95)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.08, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 6
+text = "Shards: 0/0"
+label_settings = SubResource("LabelSettings_qdmmr")
+
+[node name="EnemiesLabel" type="Label" parent="MarginContainer/TopRow/RightBox/StatsRow" unique_id=1884153127]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.65, 0.65, 0.95)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.08, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 6
+text = "Foes: 0"
+label_settings = SubResource("LabelSettings_xg574")
+
+[node name="ControlsLabel" type="Label" parent="MarginContainer/TopRow/RightBox" unique_id=2119608015]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.88, 0.78)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.08, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 5
+text = "A/D Move  Space Jump  J/Click Attack  E Interact"
+label_settings = SubResource("LabelSettings_8w1xt")
+horizontal_alignment = 2

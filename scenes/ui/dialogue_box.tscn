@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://b61q0hr7m8vci"]
+
+[ext_resource type="Script" uid="uid://cnrejgf2rgxy7" path="res://scripts/dialogue_box.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c1epmjs83eyw7" path="res://assets/ui/picasso_box.png" id="2_cat"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0, 0, 0, 0.985)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_cqn3a"]
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_jamd2"]
+font_size = 6
+
+[node name="DialogueBox" type="CanvasLayer" unique_id=2101070773 groups=["dialogue_box"]]
+layer = 10
+script = ExtResource("1_script")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1932122424]
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.6
+anchor_right = 0.96
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="PortraitOverlay" type="Control" parent="PanelContainer" unique_id=525403622]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CatPortrait" type="TextureRect" parent="PanelContainer/PortraitOverlay" unique_id=884303961]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7
+anchor_top = 0.08
+anchor_right = 1.01
+anchor_bottom = 1.12
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_cat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=817702435]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 92
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1964742867]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="SpeakerLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2081880850]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.82, 0.96, 1)
+theme_override_font_sizes/font_size = 7
+text = "Resilient"
+label_settings = SubResource("LabelSettings_cqn3a")
+
+[node name="BodyLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1046470668]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 7
+text = "..."
+autowrap_mode = 3
+
+[node name="HintLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1367719095]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.78, 1)
+theme_override_font_sizes/font_size = 6
+text = "[E / Space] Close"
+label_settings = SubResource("LabelSettings_jamd2")
+horizontal_alignment = 2

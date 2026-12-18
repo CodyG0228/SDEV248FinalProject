@@ -1,0 +1,272 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/ending_cutscene.gd" id="1_end"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level1_sky.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wood_tile.png" id="3_wood"]
+[ext_resource type="Texture2D" path="res://assets/sprites/house.png" id="4_house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flower.png" id="5_flower"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cross.png" id="6_cross"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cat_picasso.png" id="7_cat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_sheet.png" id="8_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/death_sheet.png" id="9_death"]
+[ext_resource type="Texture2D" path="res://assets/ui/picasso_box.png" id="10_cat"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0"]
+atlas = ExtResource("8_player")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1"]
+atlas = ExtResource("8_player")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.4
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0"]
+atlas = ExtResource("9_death")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1"]
+atlas = ExtResource("9_death")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2"]
+atlas = ExtResource("9_death")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3"]
+atlas = ExtResource("9_death")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_death"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.055, 0.058, 0.11, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.78, 0.92, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_textbox"]
+bg_color = Color(0, 0, 0, 0.985)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="EndingSuccess" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_end")
+is_success = true
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="DawnTint" type="ColorRect" parent="Stage"]
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.28, 0.24, 0.42, 1)
+
+[node name="Sky" type="Sprite2D" parent="Stage"]
+modulate = Color(1, 0.88, 0.82, 0.55)
+texture = ExtResource("2_sky")
+centered = false
+
+[node name="Ground" type="TextureRect" parent="Stage"]
+texture_repeat = 2
+offset_top = 148.0
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("3_wood")
+stretch_mode = 1
+
+[node name="House" type="Sprite2D" parent="Stage"]
+position = Vector2(78, 115)
+scale = Vector2(2.0625, 2.0625)
+texture = ExtResource("4_house")
+
+[node name="Flower" type="Sprite2D" parent="Stage"]
+position = Vector2(168, 140)
+texture = ExtResource("5_flower")
+
+[node name="Cross" type="Sprite2D" parent="Stage"]
+position = Vector2(198, 140)
+texture = ExtResource("6_cross")
+
+[node name="CatPicasso" type="Sprite2D" parent="Stage"]
+modulate = Color(1, 0.97, 0.85, 0.78)
+position = Vector2(182, 138)
+texture = ExtResource("7_cat")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="Stage"]
+position = Vector2(138, 132)
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"idle"
+
+[node name="DeathSprite" type="AnimatedSprite2D" parent="Stage"]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(262, 133)
+sprite_frames = SubResource("SpriteFrames_death")
+animation = &"idle"
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.60
+anchor_right = 0.96
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_textbox")
+
+[node name="PortraitOverlay" type="Control" parent="DialoguePanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CatPortrait" type="TextureRect" parent="DialoguePanel/PortraitOverlay"]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.70
+anchor_top = 0.08
+anchor_right = 1.01
+anchor_bottom = 1.12
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_cat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Margin" type="MarginContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 92
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="DialoguePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_font_sizes/font_size = 7
+text = "Narrator"
+
+[node name="BodyLabel" type="Label" parent="DialoguePanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 7
+autowrap_mode = 3
+
+[node name="HintLabel" type="Label" parent="DialoguePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.82, 1)
+theme_override_font_sizes/font_size = 5
+text = "[Space / E] Continue"
+horizontal_alignment = 2
+
+[node name="SummaryPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.16
+anchor_right = 0.92
+anchor_bottom = 0.84
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="SummaryPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="SummaryPanel/Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="HeadingLabel" type="Label" parent="SummaryPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_font_sizes/font_size = 9
+text = "GRIM'S COMPROMISE - VICTORY"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="SummaryPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.9, 0.98, 1)
+theme_override_font_sizes/font_size = 6
+text = "Memory Shards: 0 / 8"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="SummaryPanel/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="PrimaryButton" type="Button" parent="SummaryPanel/Margin/VBox/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "Play Again"
+
+[node name="SecondaryButton" type="Button" parent="SummaryPanel/Margin/VBox/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "Replay Level 2"
+
+[node name="FadeRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
